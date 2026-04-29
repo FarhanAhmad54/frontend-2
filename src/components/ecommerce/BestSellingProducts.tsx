@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { products } from "@/lib/data";
 import ProductCard from "./ProductCard";
 
@@ -12,17 +13,14 @@ export default function BestSellingProducts() {
   const [activeFilter, setActiveFilter] = useState("All");
 
   const filteredProducts = useMemo(() => {
-    if (activeFilter === "All") {
-      return products;
-    }
-
+    if (activeFilter === "All") return products;
     return products.filter((product) => product.category === activeFilter);
   }, [activeFilter]);
 
   return (
     <section
       id="shop"
-      className="bg-[linear-gradient(180deg,_#f8fafc_0%,_#ffffff_35%,_#f8fafc_100%)] py-16 sm:py-20 lg:py-24"
+      className="py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -33,22 +31,25 @@ export default function BestSellingProducts() {
           className="mb-8 flex flex-col items-start gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-500">
               Best Sellers
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Top-rated products this week
             </h2>
-            <p className="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
               Carefully selected products with high ratings, strong demand, and
               standout value.
             </p>
           </div>
 
-          <button className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50">
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-all hover:bg-muted dark:bg-card"
+          >
             View full collection
             <ArrowUpRight className="h-4 w-4" />
-          </button>
+          </Link>
         </motion.div>
 
         <div className="mb-8 flex flex-wrap gap-2">
@@ -58,8 +59,8 @@ export default function BestSellingProducts() {
               onClick={() => setActiveFilter(filter)}
               className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
                 activeFilter === filter
-                  ? "bg-slate-900 text-white shadow-lg shadow-slate-900/20"
-                  : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                  ? "gradient-brand text-white shadow-lg shadow-brand-600/20"
+                  : "border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted dark:bg-card"
               }`}
             >
               {filter}

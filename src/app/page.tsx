@@ -9,10 +9,16 @@ import Footer from "@/components/ecommerce/Footer";
 import Header from "@/components/ecommerce/Header";
 import HeroSection from "@/components/ecommerce/HeroSection";
 import TrustBadges from "@/components/ecommerce/TrustBadges";
+import { motion } from "framer-motion";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+      className="min-h-screen bg-background text-foreground"
+    >
       <Header />
       <main>
         <HeroSection />
@@ -24,6 +30,6 @@ export default function HomePage() {
       </main>
       <Footer />
       <CartDrawer />
-    </div>
+    </motion.div>
   );
 }

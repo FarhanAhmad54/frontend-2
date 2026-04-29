@@ -15,12 +15,13 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,_#0f172a_0%,_#111827_40%,_#1e293b_100%)] pb-20 pt-28 sm:pb-24 sm:pt-32"
+      className="relative overflow-hidden gradient-hero pb-20 pt-28 sm:pb-24 sm:pt-32"
     >
+      {/* Background orbs */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[8%] top-8 h-56 w-56 rounded-full bg-sky-400/20 blur-3xl" />
-        <div className="absolute right-[10%] top-16 h-64 w-64 rounded-full bg-orange-400/20 blur-3xl" />
-        <div className="absolute bottom-8 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-indigo-400/15 blur-3xl" />
+        <div className="absolute left-[8%] top-8 h-56 w-56 rounded-full bg-brand-400/20 blur-3xl" />
+        <div className="absolute right-[10%] top-16 h-64 w-64 rounded-full bg-accent-400/20 blur-3xl" />
+        <div className="absolute bottom-8 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-brand-300/15 blur-3xl" />
       </div>
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-12 lg:px-8">
@@ -30,8 +31,14 @@ export default function HeroSection() {
           transition={{ duration: 0.55 }}
           className="text-white"
         >
-          <h1 className="max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-            Premium essentials for modern living.
+          <div className="inline-flex items-center gap-2 rounded-full border border-accent-400/30 bg-accent-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            Smart Choice, Better Life
+          </div>
+
+          <h1 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            Premium essentials for{" "}
+            <span className="text-accent-400">modern living.</span>
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -40,17 +47,13 @@ export default function HeroSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button
-              onClick={() =>
-                document
-                  .getElementById("shop")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-100"
+            <Link
+              href="/shop"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-500 px-6 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-600 hover:shadow-lg hover:shadow-accent-500/30"
             >
               Shop Collection
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </Link>
 
             <button
               onClick={() =>
@@ -94,12 +97,12 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.15 + index * 0.08 }}
-              className={`group overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-3 shadow-2xl backdrop-blur-lg ${
+              className={`group overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-3 shadow-2xl backdrop-blur-lg transition-transform duration-300 hover:-translate-y-1 ${
                 index === 0 ? "sm:col-span-2" : ""
               }`}
             >
               <Link href={`/product/${product.id}`} className="block">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-800/80">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-brand-800/80">
                   <Image
                     src={product.image}
                     alt={product.name}
@@ -121,7 +124,7 @@ export default function HeroSection() {
                     </h3>
                   </Link>
 
-                  <div className="mt-2 flex items-center gap-1 text-amber-300">
+                  <div className="mt-2 flex items-center gap-1 text-accent-300">
                     {Array.from({ length: 5 }).map((_, starIdx) => (
                       <Star
                         key={`hero-star-${product.id}-${starIdx}`}
@@ -136,14 +139,17 @@ export default function HeroSection() {
                 </div>
 
                 <div className="text-right">
-                  <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
-                  <button
+                  <p className="text-lg font-semibold">
+                    ${product.price.toFixed(2)}
+                  </p>
+                  <motion.button
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => addItem(product)}
-                    className="mt-2 inline-flex h-9 items-center gap-1 rounded-full bg-white px-3 text-xs font-semibold text-slate-900 transition-all hover:bg-slate-100"
+                    className="mt-2 inline-flex h-9 items-center gap-1 rounded-full bg-accent-500 px-3 text-xs font-semibold text-white transition-all hover:bg-accent-600"
                   >
                     <ShoppingBag className="h-3.5 w-3.5" />
                     Add
-                  </button>
+                  </motion.button>
                 </div>
               </div>
             </motion.div>
@@ -151,11 +157,12 @@ export default function HeroSection() {
 
           <div className="rounded-3xl border border-white/20 bg-white/10 p-4 text-white backdrop-blur sm:col-span-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-              <Sparkles className="h-4 w-4 text-orange-300" />
+              <Sparkles className="h-4 w-4 text-accent-300" />
               Weekly curated drop
             </div>
             <p className="mt-2 text-sm text-slate-300">
-              New releases every Friday with premium launch pricing and priority shipping.
+              New releases every Friday with premium launch pricing and priority
+              shipping.
             </p>
           </div>
         </motion.div>

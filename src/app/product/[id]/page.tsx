@@ -1,4 +1,7 @@
 import ProductDetailsClient from "@/components/ecommerce/ProductDetailsClient";
+import Header from "@/components/ecommerce/Header";
+import Footer from "@/components/ecommerce/Footer";
+import CartDrawer from "@/components/ecommerce/CartDrawer";
 import { products, getProductById } from "@/lib/data";
 import { notFound } from "next/navigation";
 
@@ -28,5 +31,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
     .filter((item) => item.category === product.category && item.id !== product.id)
     .slice(0, 4);
 
-  return <ProductDetailsClient product={product} relatedProducts={relatedProducts} />;
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Header />
+      <main className="pt-20">
+        <ProductDetailsClient product={product} relatedProducts={relatedProducts} />
+      </main>
+      <Footer />
+      <CartDrawer />
+    </div>
+  );
 }
