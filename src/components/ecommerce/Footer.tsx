@@ -1,226 +1,140 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
-import {
-  Facebook,
-  Twitter,
-  Instagram,
-  Mail,
-  Phone,
-  MapPin,
-  CreditCard,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 
-const shopLinks = [
-  { label: "All Categories", href: "#categories" },
-  { label: "Best Sellers", href: "#shop" },
-  { label: "New Arrivals", href: "#shop" },
-  { label: "Deals", href: "#deals" },
-];
-
-const customerLinks = [
-  { label: "Help Center", href: "#" },
-  { label: "Returns & Refunds", href: "#" },
-  { label: "Shipping & Delivery", href: "#" },
-  { label: "Terms & Conditions", href: "#" },
-];
-
-const companyLinks = [
-  { label: "About Us", href: "#about" },
-  { label: "Contact Us", href: "#contact" },
-  { label: "Careers", href: "#" },
-  { label: "Privacy Policy", href: "#" },
-];
+const links = {
+  shop: ["Best Sellers", "New Arrivals", "Deals", "Collections"],
+  company: ["About", "Careers", "Press", "Partners"],
+  support: ["Help Center", "Track Order", "Returns", "Contact Support"],
+};
 
 export default function Footer() {
-  const scrollToSection = (href: string) => {
-    if (href.startsWith("#")) {
-      const id = href.slice(1);
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
-
   return (
-    <footer id="contact" className="bg-fmart-blue text-white">
-      {/* Newsletter Section */}
-      <div className="border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid lg:grid-cols-2 gap-8 items-center"
-          >
+    <footer
+      id="contact"
+      className="relative overflow-hidden bg-[radial-gradient(circle_at_top,_#0f172a_0%,_#111827_42%,_#020617_100%)] text-white"
+    >
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-20 top-10 h-56 w-56 rounded-full bg-sky-400/15 blur-3xl" />
+        <div className="absolute right-0 top-24 h-48 w-48 rounded-full bg-orange-400/15 blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-16 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="rounded-3xl border border-white/15 bg-white/5 p-6 backdrop-blur-md sm:p-8"
+        >
+          <div className="grid gap-6 lg:grid-cols-[1fr_0.95fr] lg:items-center">
             <div>
-              <h3 className="text-2xl sm:text-3xl font-bold">
-                Subscribe to our Newsletter
+              <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                Join our premium newsletter.
               </h3>
-              <p className="mt-2 text-white/60">
-                Get the latest updates on new products and upcoming sales.
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
+                Weekly launches, exclusive discounts, and product edits curated
+                for modern lifestyles.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 type="email"
-                placeholder="Enter your email address"
-                className="flex-1 px-5 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-fmart-orange/50 focus:border-fmart-orange transition-all"
+                placeholder="you@example.com"
+                className="h-11 flex-1 rounded-full border border-white/20 bg-white/10 px-4 text-sm text-white placeholder:text-slate-400 outline-none transition-colors focus:border-white/40"
               />
-              <button className="px-8 py-3.5 bg-fmart-orange hover:bg-fmart-orange-light text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-fmart-orange/25 whitespace-nowrap">
+              <button className="h-11 rounded-full bg-white px-6 text-sm font-semibold text-slate-900 transition-all duration-300 hover:bg-slate-100">
                 Subscribe
               </button>
             </div>
-          </motion.div>
-        </div>
-      </div>
+          </div>
+        </motion.div>
 
-      {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-          {/* Company Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="col-span-2 lg:col-span-1"
-          >
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2 lg:col-span-1">
             <Image
               src="/logo.png"
               alt="F MART"
-              width={140}
-              height={45}
-              className="h-10 w-auto object-contain brightness-0 invert mb-6"
+              width={132}
+              height={42}
+              className="h-10 w-auto brightness-0 invert"
             />
-            <p className="text-white/60 text-sm leading-relaxed mb-6">
-              Smart Choice, Better Life. Your one-stop destination for quality
-              products at unbeatable prices.
+            <p className="mt-4 text-sm leading-relaxed text-slate-300">
+              Smart Choice, Better Life. High-quality products delivered fast with
+              exceptional customer care.
             </p>
-            <div className="space-y-3">
-              <div className="flex items-center gap-3 text-white/60 text-sm">
-                <MapPin className="w-4 h-4 text-fmart-orange shrink-0" />
-                <span>123 Commerce St, New York, NY 10001</span>
-              </div>
-              <div className="flex items-center gap-3 text-white/60 text-sm">
-                <Phone className="w-4 h-4 text-fmart-orange shrink-0" />
-                <span>+1 (555) 123-4567</span>
-              </div>
-              <div className="flex items-center gap-3 text-white/60 text-sm">
-                <Mail className="w-4 h-4 text-fmart-orange shrink-0" />
-                <span>support@fmart.com</span>
-              </div>
-            </div>
-          </motion.div>
 
-          {/* Shop */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-          >
-            <h4 className="font-semibold text-lg mb-6">Shop</h4>
-            <ul className="space-y-3">
-              {shopLinks.map((link) => (
-                <li key={link.label}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-white/60 hover:text-fmart-orange transition-colors text-sm"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Customer Service */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            <h4 className="font-semibold text-lg mb-6">Customer Service</h4>
-            <ul className="space-y-3">
-              {customerLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-white/60 hover:text-fmart-orange transition-colors text-sm"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Company */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-          >
-            <h4 className="font-semibold text-lg mb-6">Company</h4>
-            <ul className="space-y-3">
-              {companyLinks.map((link) => (
-                <li key={link.label}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-white/60 hover:text-fmart-orange transition-colors text-sm"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-
-        {/* Social & Payment */}
-        <div className="mt-12 pt-8 border-t border-white/10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              {[
-                { icon: Facebook, label: "Facebook" },
-                { icon: Twitter, label: "Twitter" },
-                { icon: Instagram, label: "Instagram" },
-              ].map(({ icon: Icon, label }) => (
-                <button
-                  key={label}
-                  aria-label={label}
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-fmart-orange transition-all duration-300"
-                >
-                  <Icon className="w-4 h-4" />
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3">
-              {["Visa", "Mastercard", "PayPal"].map((method) => (
-                <div
-                  key={method}
-                  className="flex items-center gap-1.5 px-3 py-2 bg-white/10 rounded-lg"
-                >
-                  <CreditCard className="w-4 h-4 text-white/60" />
-                  <span className="text-xs text-white/60">{method}</span>
-                </div>
-              ))}
+            <div className="mt-5 space-y-2 text-sm text-slate-300">
+              <p className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-orange-300" />
+                123 Commerce St, New York, NY
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-orange-300" />
+                +1 (555) 123-4567
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-orange-300" />
+                support@fmart.com
+              </p>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Copyright */}
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <p className="text-center text-white/40 text-sm">
-            &copy; 2024 F MART. All Rights Reserved.
-          </p>
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">
+              Shop
+            </h4>
+            <ul className="mt-4 space-y-2 text-sm text-slate-300">
+              {links.shop.map((item) => (
+                <li key={item}>
+                  <button className="transition-colors hover:text-white">{item}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">
+              Company
+            </h4>
+            <ul className="mt-4 space-y-2 text-sm text-slate-300">
+              {links.company.map((item) => (
+                <li key={item}>
+                  <button className="transition-colors hover:text-white">{item}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">
+              Support
+            </h4>
+            <ul className="mt-4 space-y-2 text-sm text-slate-300">
+              {links.support.map((item) => (
+                <li key={item}>
+                  <button className="transition-colors hover:text-white">{item}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row">
+          <p className="text-sm text-slate-400">Copyright 2026 F MART. All rights reserved.</p>
+
+          <div className="flex items-center gap-2">
+            {[Twitter, Instagram, Linkedin].map((Icon, index) => (
+              <button
+                key={`social-${index}`}
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-white/5 text-slate-300 transition-all duration-300 hover:border-white/35 hover:text-white"
+              >
+                <Icon className="h-4 w-4" />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

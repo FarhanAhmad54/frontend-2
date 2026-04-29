@@ -1,25 +1,27 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import {
-  Search,
-  Heart,
-  ShoppingCart,
-  Menu,
-  X,
-  ChevronDown,
-  User,
-} from "lucide-react";
-import { useCartStore } from "@/lib/store";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ChevronDown,
+  Heart,
+  Menu,
+  Search,
+  ShoppingCart,
+  User,
+  X,
+} from "lucide-react";
+import { products } from "@/lib/data";
+import { useCartStore } from "@/lib/store";
 
 const navItems = [
   { label: "Home", section: "home" },
   { label: "Shop", section: "shop" },
+  { label: "Categories", section: "categories" },
   { label: "Deals", section: "deals" },
-  { label: "About Us", section: "about" },
+  { label: "About", section: "about" },
   { label: "Contact", section: "contact" },
 ];
 
@@ -28,228 +30,243 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
   const totalItems = useCartStore((s) => s.totalItems);
   const wishlist = useCartStore((s) => s.wishlist);
   const toggleCart = useCartStore((s) => s.toggleCart);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      setIsScrolled(window.scrollY > 12);
     };
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (section: string) => {
-    const el = document.getElementById(section);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+    const element = document.getElementById(section);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
     }
     setIsMobileMenuOpen(false);
   };
 
+  const quickSearchResults = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    if (!query) {
+      return [];
+    }
+
+    return products
+      .filter(
+        (product) =>
+          product.name.toLowerCase().includes(query) ||
+          product.category.toLowerCase().includes(query)
+      )
+      .slice(0, 4);
+  }, [searchQuery]);
+
   return (
-    <>
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6">
+      <motion.div
+        initial={{ y: -40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+        className={`mx-auto max-w-7xl rounded-2xl border transition-all duration-300 ${
           isScrolled
-            ? "bg-white/95 backdrop-blur-md shadow-md"
-            : "bg-fmart-blue"
+            ? "border-slate-200/80 bg-white/90 shadow-xl shadow-slate-900/10 backdrop-blur-xl"
+            : "border-white/25 bg-slate-900/30 backdrop-blur-lg"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 shrink-0">
-              <Image
-                src="/logo.png"
-                alt="F MART"
-                width={140}
-                height={45}
-                className="h-9 lg:h-11 w-auto object-contain"
-                priority
-              />
-            </Link>
+        <div className="flex h-16 items-center justify-between px-3 sm:px-5">
+          <Link href="/" className="flex items-center gap-2">
+            <Image
+              src="/logo.png"
+              alt="F MART"
+              width={122}
+              height={40}
+              className="h-9 w-auto object-contain"
+              priority
+            />
+          </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.section}
-                  onClick={() => scrollToSection(item.section)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-white/10 ${
-                    isScrolled
-                      ? "text-fmart-dark hover:text-fmart-orange hover:bg-fmart-gray"
-                      : "text-white/90 hover:text-white"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+          <nav className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => (
               <button
-                onClick={() => scrollToSection("categories")}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1 ${
+                key={item.section}
+                onClick={() => scrollToSection(item.section)}
+                className={`rounded-full px-3 py-2 text-sm font-medium transition-all duration-300 ${
                   isScrolled
-                    ? "text-fmart-dark hover:text-fmart-orange hover:bg-fmart-gray"
-                    : "text-white/90 hover:text-white"
+                    ? "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                    : "text-slate-100 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                All Categories
-                <ChevronDown className="w-3.5 h-3.5" />
+                {item.label}
               </button>
-            </nav>
+            ))}
+          </nav>
 
-            {/* Right Actions */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              {/* Search */}
-              <div className="relative">
-                <AnimatePresence>
-                  {isSearchOpen && (
-                    <motion.div
-                      initial={{ width: 0, opacity: 0 }}
-                      animate={{ width: 220, opacity: 1 }}
-                      exit={{ width: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="absolute right-10 top-1/2 -translate-y-1/2 overflow-hidden"
-                    >
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="relative">
+              <button
+                onClick={() => {
+                  setIsSearchOpen((open) => !open);
+                  if (isSearchOpen) {
+                    setSearchQuery("");
+                  }
+                }}
+                aria-label="Search"
+                className={`grid h-10 w-10 place-items-center rounded-full transition-all duration-300 ${
+                  isScrolled
+                    ? "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    : "text-white hover:bg-white/15"
+                }`}
+              >
+                <Search className="h-4 w-4" />
+              </button>
+
+              <AnimatePresence>
+                {isSearchOpen ? (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute right-0 top-12 w-[19rem] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+                  >
+                    <div className="border-b border-slate-100 p-3">
                       <input
                         type="text"
-                        placeholder="Search products..."
+                        placeholder="Search products"
                         value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-200 text-sm bg-white text-fmart-dark focus:outline-none focus:ring-2 focus:ring-fmart-orange/50 focus:border-fmart-orange"
+                        onChange={(event) => setSearchQuery(event.target.value)}
+                        className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none ring-0 transition-all focus:border-slate-300 focus:bg-white"
                         autoFocus
                       />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                <button
-                  onClick={() => setIsSearchOpen(!isSearchOpen)}
-                  className={`p-2 rounded-lg transition-all duration-200 ${
-                    isScrolled
-                      ? "text-fmart-dark hover:bg-fmart-gray hover:text-fmart-orange"
-                      : "text-white/90 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  <Search className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Wishlist */}
-              <button
-                onClick={() => scrollToSection("shop")}
-                className={`p-2 rounded-lg transition-all duration-200 relative ${
-                  isScrolled
-                    ? "text-fmart-dark hover:bg-fmart-gray hover:text-fmart-orange"
-                    : "text-white/90 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                <Heart className="w-5 h-5" />
-                {wishlist.length > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 bg-fmart-orange text-white text-[10px] font-bold rounded-full flex items-center justify-center">
-                    {wishlist.length}
-                  </span>
-                )}
-              </button>
-
-              {/* Cart */}
-              <button
-                onClick={toggleCart}
-                className={`p-2 rounded-lg transition-all duration-200 relative ${
-                  isScrolled
-                    ? "text-fmart-dark hover:bg-fmart-gray hover:text-fmart-orange"
-                    : "text-white/90 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                <ShoppingCart className="w-5 h-5" />
-                {totalItems() > 0 && (
-                  <motion.span
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-fmart-orange text-white text-[10px] font-bold rounded-full flex items-center justify-center"
-                  >
-                    {totalItems()}
-                  </motion.span>
-                )}
-              </button>
-
-              {/* User */}
-              <button
-                className={`hidden sm:flex p-2 rounded-lg transition-all duration-200 ${
-                  isScrolled
-                    ? "text-fmart-dark hover:bg-fmart-gray hover:text-fmart-orange"
-                    : "text-white/90 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                <User className="w-5 h-5" />
-              </button>
-
-              {/* Mobile menu toggle */}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`lg:hidden p-2 rounded-lg transition-all duration-200 ${
-                  isScrolled
-                    ? "text-fmart-dark hover:bg-fmart-gray"
-                    : "text-white hover:bg-white/10"
-                }`}
-              >
-                {isMobileMenuOpen ? (
-                  <X className="w-5 h-5" />
-                ) : (
-                  <Menu className="w-5 h-5" />
-                )}
-              </button>
+                    </div>
+                    <div className="max-h-72 overflow-y-auto p-2">
+                      {quickSearchResults.length > 0 ? (
+                        quickSearchResults.map((product) => (
+                          <Link
+                            key={product.id}
+                            href={`/product/${product.id}`}
+                            onClick={() => {
+                              setIsSearchOpen(false);
+                              setSearchQuery("");
+                            }}
+                            className="flex items-center justify-between rounded-xl px-3 py-2 transition-colors hover:bg-slate-100"
+                          >
+                            <div>
+                              <p className="text-sm font-medium text-slate-900">
+                                {product.name}
+                              </p>
+                              <p className="text-xs text-slate-500">
+                                {product.category}
+                              </p>
+                            </div>
+                            <ChevronDown className="h-4 w-4 -rotate-90 text-slate-400" />
+                          </Link>
+                        ))
+                      ) : (
+                        <p className="px-3 py-4 text-sm text-slate-500">
+                          Search by product or category.
+                        </p>
+                      )}
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
             </div>
+
+            <button
+              onClick={() => scrollToSection("shop")}
+              aria-label="Wishlist"
+              className={`relative grid h-10 w-10 place-items-center rounded-full transition-all duration-300 ${
+                isScrolled
+                  ? "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  : "text-white hover:bg-white/15"
+              }`}
+            >
+              <Heart className="h-4 w-4" />
+              {wishlist.length > 0 ? (
+                <span className="absolute -right-0.5 -top-0.5 grid h-4 w-4 place-items-center rounded-full bg-rose-500 text-[10px] font-semibold text-white">
+                  {wishlist.length}
+                </span>
+              ) : null}
+            </button>
+
+            <button
+              onClick={toggleCart}
+              aria-label="Cart"
+              className={`relative grid h-10 w-10 place-items-center rounded-full transition-all duration-300 ${
+                isScrolled
+                  ? "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  : "text-white hover:bg-white/15"
+              }`}
+            >
+              <ShoppingCart className="h-4 w-4" />
+              {totalItems() > 0 ? (
+                <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-orange-500 px-1 text-[10px] font-semibold text-white">
+                  {totalItems()}
+                </span>
+              ) : null}
+            </button>
+
+            <button
+              aria-label="Account"
+              className={`hidden h-10 w-10 place-items-center rounded-full transition-all duration-300 sm:grid ${
+                isScrolled
+                  ? "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  : "text-white hover:bg-white/15"
+              }`}
+            >
+              <User className="h-4 w-4" />
+            </button>
+
+            <button
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
+              aria-label="Menu"
+              className={`grid h-10 w-10 place-items-center rounded-full transition-all duration-300 lg:hidden ${
+                isScrolled
+                  ? "text-slate-700 hover:bg-slate-100"
+                  : "text-white hover:bg-white/15"
+              }`}
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
         <AnimatePresence>
-          {isMobileMenuOpen && (
+          {isMobileMenuOpen ? (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="lg:hidden bg-white border-t border-gray-100 overflow-hidden"
+              transition={{ duration: 0.28 }}
+              className="overflow-hidden border-t border-slate-200 bg-white/95 backdrop-blur"
             >
-              <div className="max-w-7xl mx-auto px-4 py-4 space-y-1">
+              <div className="space-y-1 p-3">
                 {navItems.map((item) => (
                   <button
                     key={item.section}
                     onClick={() => scrollToSection(item.section)}
-                    className="block w-full text-left px-4 py-3 rounded-lg text-fmart-dark font-medium hover:bg-fmart-gray hover:text-fmart-orange transition-colors"
+                    className="block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
                   >
                     {item.label}
                   </button>
                 ))}
-                <button
-                  onClick={() => scrollToSection("categories")}
-                  className="flex items-center justify-between w-full text-left px-4 py-3 rounded-lg text-fmart-dark font-medium hover:bg-fmart-gray hover:text-fmart-orange transition-colors"
-                >
-                  All Categories
-                  <ChevronDown className="w-4 h-4" />
-                </button>
-                <div className="pt-2 border-t border-gray-100">
-                  <div className="relative px-4">
-                    <Search className="absolute left-7 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                    <input
-                      type="text"
-                      placeholder="Search products..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 text-sm text-fmart-dark focus:outline-none focus:ring-2 focus:ring-fmart-orange/50"
-                    />
-                  </div>
-                </div>
               </div>
             </motion.div>
-          )}
+          ) : null}
         </AnimatePresence>
-      </motion.header>
-    </>
+      </motion.div>
+    </header>
   );
 }

@@ -1,104 +1,73 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, Users, Package, TrendingUp } from "lucide-react";
+import { Award, Globe2, Shield, Users } from "lucide-react";
 
 const stats = [
-  {
-    icon: Package,
-    value: "10K+",
-    label: "Products Available",
-    description: "Wide range of categories",
-  },
-  {
-    icon: Users,
-    value: "50K+",
-    label: "Happy Customers",
-    description: "Trusted by thousands",
-  },
-  {
-    icon: Award,
-    value: "10+",
-    label: "Years of Trust",
-    description: "Serving since 2014",
-  },
-  {
-    icon: TrendingUp,
-    value: "99%",
-    label: "Satisfaction Rate",
-    description: "Customer-first approach",
-  },
+  { icon: Users, value: "50K+", label: "Active Customers" },
+  { icon: Globe2, value: "18", label: "Countries Served" },
+  { icon: Award, value: "12Y", label: "Retail Excellence" },
+  { icon: Shield, value: "99%", label: "Satisfaction Score" },
 ];
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-16 sm:py-20 lg:py-24 bg-fmart-gray">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left - Content */}
+    <section id="about" className="bg-slate-50/80 py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.45 }}
           >
-            <div className="inline-flex items-center gap-2 bg-fmart-blue/10 text-fmart-blue rounded-full px-4 py-2 mb-6">
-              <span className="text-sm font-semibold">About F MART</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-fmart-dark leading-tight">
-              Smart Choice,{" "}
-              <span className="text-fmart-orange">Better Life</span>
-            </h2>
-            <p className="mt-6 text-fmart-muted text-lg leading-relaxed">
-              At F MART, we believe everyone deserves access to quality products
-              at fair prices. Since 2014, we&apos;ve been on a mission to make
-              online shopping simple, affordable, and enjoyable.
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              About F MART
             </p>
-            <p className="mt-4 text-fmart-muted leading-relaxed">
-              Our carefully curated selection spans electronics, fashion, home
-              essentials, beauty products, and more. Every item is vetted for
-              quality and value, so you can shop with confidence.
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              Retail experience designed for modern customers.
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-slate-600">
+              Since 2014, F MART has helped shoppers discover high-quality
+              products without the noise. We combine smart curation, clear
+              pricing, and premium logistics so every order feels effortless.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Every listing is vetted for quality and value. From electronics
+              and fashion to wellness and home essentials, we make modern
+              shopping faster, cleaner, and more trustworthy.
             </p>
 
-            <div className="mt-8">
-              <button
-                onClick={() =>
-                  document
-                    .getElementById("shop")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="inline-flex items-center gap-2 bg-fmart-orange hover:bg-fmart-orange-light text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-fmart-orange/25"
-              >
-                Learn More
-              </button>
-            </div>
+            <button
+              onClick={() =>
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+              className="mt-8 inline-flex min-h-11 items-center rounded-full bg-slate-900 px-6 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800"
+            >
+              Connect With Us
+            </button>
           </motion.div>
 
-          {/* Right - Stats Grid */}
-          <div className="grid grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid gap-4 sm:grid-cols-2">
             {stats.map((stat, index) => (
-              <motion.div
+              <motion.article
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.15 }}
-                whileHover={{ y: -5 }}
-                className="bg-white rounded-2xl p-6 text-center border border-gray-100 hover:shadow-lg transition-all duration-300"
+                transition={{ duration: 0.4, delay: index * 0.07 }}
+                className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_25px_50px_-40px_rgba(15,23,42,0.55)]"
               >
-                <div className="w-14 h-14 bg-fmart-gray rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="w-7 h-7 text-fmart-blue" />
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-slate-900 text-white">
+                  <stat.icon className="h-5 w-5" />
                 </div>
-                <div className="text-3xl font-bold text-fmart-dark">
+                <p className="mt-4 text-3xl font-semibold tracking-tight text-slate-900">
                   {stat.value}
-                </div>
-                <div className="font-semibold text-fmart-dark text-sm mt-1">
-                  {stat.label}
-                </div>
-                <p className="text-xs text-fmart-muted mt-1">
-                  {stat.description}
                 </p>
-              </motion.div>
+                <p className="mt-1 text-sm font-medium text-slate-600">{stat.label}</p>
+              </motion.article>
             ))}
           </div>
         </div>

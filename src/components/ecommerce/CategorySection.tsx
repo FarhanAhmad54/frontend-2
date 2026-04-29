@@ -1,18 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
+import type { ElementType } from "react";
 import {
-  Headphones,
-  Shirt,
-  Home,
-  Sparkles,
   Dumbbell,
   Gamepad2,
+  Headphones,
+  Home,
+  Shirt,
+  Sparkles,
 } from "lucide-react";
 import { categories } from "@/lib/data";
-import Image from "next/image";
 
-const iconMap: Record<string, React.ElementType> = {
+const iconMap: Record<string, ElementType> = {
   headphones: Headphones,
   shirt: Shirt,
   home: Home,
@@ -21,88 +22,74 @@ const iconMap: Record<string, React.ElementType> = {
   "gamepad-2": Gamepad2,
 };
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-};
-
 export default function CategorySection() {
   return (
-    <section id="categories" className="py-16 sm:py-20 lg:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+    <section id="categories" className="py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          transition={{ duration: 0.45 }}
+          className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-fmart-dark">
-            Shop by Category
-          </h2>
-          <div className="w-16 h-1 bg-fmart-orange mx-auto mt-4 rounded-full" />
-          <p className="mt-4 text-fmart-muted text-lg max-w-2xl mx-auto">
-            Browse through our wide range of categories and find exactly what
-            you need
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              Category Explorer
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              Browse by lifestyle
+            </h2>
+          </div>
+          <p className="max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
+            Discover curated categories designed around real use cases, not just
+            product tags.
           </p>
         </motion.div>
 
-        {/* Categories Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6"
-        >
-          {categories.map((category) => {
-            const Icon = iconMap[category.icon] || Sparkles;
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((category, index) => {
+            const Icon = iconMap[category.icon] ?? Sparkles;
+
             return (
-              <motion.div
+              <motion.article
                 key={category.name}
-                variants={itemVariants}
-                whileHover={{ y: -8, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300 }}
-                className="group cursor-pointer"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
+                className="group relative overflow-hidden rounded-3xl border border-slate-200/75 bg-white shadow-[0_20px_45px_-35px_rgba(15,23,42,0.45)]"
               >
-                <div className="bg-fmart-gray rounded-2xl p-6 text-center transition-all duration-300 hover:bg-fmart-orange hover:shadow-xl hover:shadow-fmart-orange/20">
-                  <div className="relative w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden bg-white shadow-sm group-hover:shadow-md transition-shadow">
-                    <Image
-                      src={category.image}
-                      alt={category.name}
-                      fill
-                      className="object-cover p-2 transition-transform duration-300 group-hover:scale-110"
-                    />
+                <div className="relative h-44 overflow-hidden">
+                  <Image
+                    src={category.image}
+                    alt={category.name}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/5 to-transparent" />
+
+                  <div className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-xl bg-white/90 text-slate-900 shadow-md backdrop-blur">
+                    <Icon className="h-5 w-5" />
                   </div>
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-white flex items-center justify-center group-hover:bg-white/20 transition-colors">
-                    <Icon className="w-6 h-6 text-fmart-blue group-hover:text-white transition-colors" />
-                  </div>
-                  <h3 className="font-semibold text-fmart-dark group-hover:text-white transition-colors text-sm sm:text-base">
-                    {category.name}
-                  </h3>
-                  <p className="text-xs text-fmart-muted group-hover:text-white/70 mt-1 transition-colors">
-                    {category.count} Products
+
+                  <p className="absolute bottom-4 left-4 text-sm font-semibold text-white">
+                    {category.count} products
                   </p>
                 </div>
-              </motion.div>
+
+                <div className="p-5">
+                  <h3 className="text-lg font-semibold text-slate-900">
+                    {category.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Shop modern picks tailored for this category.
+                  </p>
+                </div>
+              </motion.article>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

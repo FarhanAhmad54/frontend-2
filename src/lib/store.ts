@@ -11,6 +11,11 @@ export interface Product {
   image: string;
   badge?: string;
   category: string;
+  description: string;
+  highlights: string[];
+  colors: string[];
+  stock: number;
+  eta: string;
 }
 
 export interface CartItem {

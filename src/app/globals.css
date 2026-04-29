@@ -41,18 +41,10 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-
-  --color-fmart-blue: #0A2463;
-  --color-fmart-orange: #FF6B35;
-  --color-fmart-blue-light: #1a3a8a;
-  --color-fmart-orange-light: #FF8C5A;
-  --color-fmart-gray: #F8F9FA;
-  --color-fmart-dark: #333333;
-  --color-fmart-muted: #666666;
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -90,30 +82,33 @@
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-slate-50 text-slate-900 antialiased;
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(125, 211, 252, 0.16), transparent 32%),
+      radial-gradient(circle at 90% 15%, rgba(251, 191, 36, 0.12), transparent 28%);
+    background-attachment: fixed;
   }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #e2e8f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 3px;
+  background: #94a3b8;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+  background: #64748b;
 }
